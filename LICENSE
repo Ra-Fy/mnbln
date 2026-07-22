@@ -1,0 +1,96 @@
+MIT License
+
+Copyright (c) 2025 Raffy
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+---
+
+## BULAN Study Support System v2.0
+### Educational Learning Platform for Veterinary Medicine
+
+**Made with ❤️ by Raffy**
+
+This project is an interactive terminal-based CLI learning platform designed
+for veterinary medicine students. It is released under the MIT License to
+encourage educational use, modification, and distribution.
+
+### What You Can Do:
+✓ Use the software for free
+✓ Modify and customize it for your needs
+✓ Distribute copies to others
+✓ Use it in commercial projects
+✓ Include it in your own projects
+
+### What You Must Do:
+✓ Include a copy of this license
+✓ State significant changes made to the software
+✓ Include the copyright notice and license text
+
+### What You Cannot Do:
+✗ Hold the authors liable for any issues
+✗ Remove the license and copyright notice
+
+---
+
+**Additional Notes:**
+
+For detailed information about the MIT License, visit:
+https://opensource.org/licenses/MIT
+
+---
+
+## Third-Party Acknowledgments
+
+This project uses:
+- **Vanilla JavaScript (ES6+)** - No external dependencies
+- **HTML5** - Modern web standards
+- **CSS3** - Advanced styling and animations
+- **Browser APIs** - localStorage, localStorage, etc.
+
+All components are built from scratch without relying on external frameworks or libraries.
+
+---
+
+## Project Information
+
+- **Name**: BULAN Study Support System v2.0
+- **Version**: 2.0.0
+- **Release Date**: February 2025
+- **Author**: Raffy
+- **License**: MIT
+- **Repository**: Available for educational and commercial use
+
+---
+
+## How to Use This License
+
+When you use, modify, or distribute this software, include the following:
+
+```
+BULAN Study Support System v2.0
+Copyright (c) 2025 Raffy
+Licensed under the MIT License (see LICENSE file)
+```
+
+---
+
+**Grateful acknowledgments to all who use BULAN for learning and education.**
+
+Made with ❤️ for the future of veterinary medicine education.

@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, maximum-scale=5.0, user-scalable=yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="BULAN">
+    <meta name="theme-color" content="#0a0e27">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="description" content="BULAN Study Support System - Veterinary Medicine Learning Platform">
+
+    <title>BULAN v2.0 - Interactive Veterinary Learning System</title>
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Prevent zooming on input -->
+    <style>
+        input, textarea, select { font-size: 16px !important; }
+    </style>
+</head>
+<body>
+    <div class="terminal-container">
+        <div class="terminal-header">
+            <div class="header-content">
+                <span class="terminal-title">BULAN v2.0</span>
+                <span class="terminal-status" id="terminalStatus">● ONLINE</span>
+            </div>
+            <div class="header-buttons">
+                <button class="header-btn" id="fontSizeBtn" title="Adjust font size">A±</button>
+                <button class="header-btn" id="helpBtn" title="Quick help">?</button>
+                <button class="header-btn" id="settingsBtn" title="Settings">⚙</button>
+            </div>
+        </div>
+
+        <div class="terminal-output" id="terminalOutput">
+            <!-- Output akan ditampilkan di sini -->
+        </div>
+
+        <div class="terminal-input-area">
+            <div class="input-wrapper">
+                <span class="input-prompt" id="prompt">bulan@$</span>
+                <input
+                    type="text"
+                    id="commandInput"
+                    class="command-input"
+                    placeholder="Ketik perintah atau 'help'"
+                    autocomplete="off"
+                    spellcheck="false"
+                    inputmode="text"
+                >
+            </div>
+            <div class="autocomplete-dropdown" id="autocompleteDropdown"></div>
+        </div>
+
+        <!-- Quick Commands Panel (Mobile) -->
+        <div class="quick-commands-panel" id="quickCommandsPanel">
+            <div class="quick-commands-grid">
+                <button class="quick-cmd" data-cmd="help">Help</button>
+                <button class="quick-cmd" data-cmd="animals">Animals</button>
+                <button class="quick-cmd" data-cmd="quiz">Quiz</button>
+                <button class="quick-cmd" data-cmd="case_start">Case</button>
+                <button class="quick-cmd" data-cmd="focus 25">Focus</button>
+                <button class="quick-cmd" data-cmd="stats">Stats</button>
+                <button class="quick-cmd" data-cmd="profile_status">Profile</button>
+                <button class="quick-cmd" data-cmd="clear">Clear</button>
+            </div>
+        </div>
+
+        <!-- Settings Modal -->
+        <div class="modal" id="settingsModal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2>Settings</h2>
+                    <button class="modal-close" onclick="document.getElementById('settingsModal').style.display='none'">✕</button>
+                </div>
+                <div class="modal-body">
+                    <div class="setting-group">
+                        <label for="fontSizeSlider">Font Size:</label>
+                        <div class="slider-container">
+                            <input type="range" id="fontSizeSlider" min="10" max="20" value="14" class="slider">
+                            <span id="fontSizeValue">14px</span>
+                        </div>
+                    </div>
+                    <div class="setting-group">
+                        <label for="themeSelect">Theme:</label>
+                        <select id="themeSelect" class="select-input">
+                            <option value="dark">Dark (Default)</option>
+                            <option value="green">Green Terminal</option>
+                            <option value="blue">Blue Terminal</option>
+                        </select>
+                    </div>
+                    <div class="setting-group">
+                        <label>
+                            <input type="checkbox" id="soundToggle"> Enable Sounds
+                        </label>
+                    </div>
+                    <div class="setting-group">
+                        <label>
+                            <input type="checkbox" id="quickCmdToggle" checked> Show Quick Commands
+                        </label>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Help Modal -->
+        <div class="modal" id="helpModal">
+            <div class="modal-content modal-small">
+                <div class="modal-header">
+                    <h2>Quick Reference</h2>
+                    <button class="modal-close" onclick="document.getElementById('helpModal').style.display='none'">✕</button>
+                </div>
+                <div class="modal-body modal-scroll">
+                    <h3>Academic</h3>
+                    <p><code>animals</code> | <code>quiz</code> | <code>case_start</code> | <code>lab [type]</code></p>
+
+                    <h3>Productivity</h3>
+                    <p><code>focus [min]</code> | <code>stats</code> | <code>progress</code></p>
+
+                    <h3>Profile</h3>
+                    <p><code>profile_create [name]</code> | <code>language</code> | <code>semester [1-8]</code></p>
+
+                    <h3>Notes</h3>
+                    <p><code>notes_add [text]</code> | <code>notes_list</code> | <code>export_notes</code></p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Watermark Signature -->
+        <div class="watermark" id="watermark">
+            <span class="watermark-text">made with love by Raffy</span>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="core/terminalEngine.js"></script>
+    <script src="core/commandParser.js"></script>
+    <script src="core/stateManager.js"></script>
+    <script src="modules/animalModule.js"></script>
+    <script src="modules/studyModule.js"></script>
+    <script src="modules/quizModule.js"></script>
+    <script src="modules/adaptiveQuizEngine.js"></script>
+    <script src="modules/caseModule.js"></script>
+    <script src="modules/labModule.js"></script>
+    <script src="modules/focusModule.js"></script>
+    <script src="modules/analyticsModule.js"></script>
+    <script src="modules/progressModule.js"></script>
+    <script src="modules/notesModule.js"></script>
+    <script src="modules/profileModule.js"></script>
+    <script src="modules/mobileModule.js"></script>
+    <script src="main.js"></script>
+</body>
+</html>
